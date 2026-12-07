@@ -3,12 +3,14 @@ import { Button, Group, Paper, ScrollArea, Table, Text } from "@mantine/core";
 
 type Props = {
   contacts: contact[];
-  onDelete: (id: string) => Promise<void>;
+  isAdmin: boolean;
+  onDelete: (record: contact) => void;
   onEdit: (contact: contact) => void;
 };
 
 export default function ContactTable({
   contacts,
+  isAdmin,
   onDelete,
   onEdit,
 }: Props) {
@@ -39,7 +41,7 @@ export default function ContactTable({
             <Table.Td>{contact.phone ? <a href={`tel:${contact.phone}`}>{contact.phone}</a> : "—"}</Table.Td>
             <Table.Td>{contact.mobile ? <a href={`tel:${contact.mobile}`}>{contact.mobile}</a> : "—"}</Table.Td>
             <Table.Td><Text lineClamp={2} maw={220}>{contact.notes || "—"}</Text></Table.Td>
-            <Table.Td><Group gap="xs" wrap="nowrap"><Button size="xs" variant="light" onClick={() => onEdit(contact)}>Edit</Button><Button size="xs" color="red" variant="subtle" onClick={() => onDelete(contact.id)}>Request deletion</Button></Group></Table.Td>
+            <Table.Td><Group gap="xs" wrap="nowrap"><Button size="xs" variant="light" onClick={() => onEdit(contact)}>Edit</Button><Button size="xs" color="red" variant="subtle" onClick={() => onDelete(contact)}>{isAdmin ? "Delete" : "Request deletion"}</Button></Group></Table.Td>
           </Table.Tr>
         ))}
         {contacts.length === 0 && <Table.Tr><Table.Td colSpan={9}><Text ta="center" c="dimmed">No contacts found.</Text></Table.Td></Table.Tr>}
